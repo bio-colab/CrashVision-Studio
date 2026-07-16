@@ -1,0 +1,19 @@
+# Rust
+/core/target/
+**/target/
+Cargo.lock
+# but keep it for the binary crate if you prefer reproducible builds:
+# !core/Cargo.lock
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Reports / scratch output
+/reports/
+*.crashvision.json
+*.crashvision.md
+*.crashvision.html

@@ -1,0 +1,31 @@
+[package]
+name = "crashvision-core"
+version = "0.1.0"
+edition = "2021"
+authors = ["bio-colab", "CrashVision Studio contributors"]
+description = "Cross-platform static crash-diagnostics engine for Windows executables"
+license = "MIT"
+repository = "https://github.com/bio-colab/crashvision-studio"
+readme = "../README.md"
+keywords = ["windows", "crash", "diagnostics", "pe", "debugging"]
+categories = ["development-tools::debugging", "command-line-utilities"]
+
+# Intentionally ZERO external dependencies:
+#   * builds fully offline with a stock `cargo build`
+#   * no supply-chain surface for a security-adjacent tool
+#   * the SHA-256, PE parser and JSON writer are implemented from scratch
+[dependencies]
+
+[[bin]]
+name = "crashvision"
+path = "src/main.rs"
+
+[lib]
+name = "crashvision_core"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+panic = "abort"
